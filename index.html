@@ -135,7 +135,7 @@
       const h=document.createElement("h3");h.textContent=p.name;
       const d=document.createElement("p");d.textContent=p.description||categoryHindi[p.category]||"KASHYAP MOBILE";
       const availability=document.createElement("div");
-      const isSoldOut=p.availability==="Sold Out";
+      const isSoldOut=p.availability==="SoldOut";
       availability.className="availability "+(isSoldOut?"sold":"available");
       availability.textContent=isSoldOut?"● बिक चुका / SOLD OUT":"● उपलब्ध / AVAILABLE";
       const row=document.createElement("div");row.className="price-row";
