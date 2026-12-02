@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111111">
+  <title>Kashyap Mobile | Digital Menu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#101010;--panel:#191919;--panel2:#222;--gold:#d7b45a;--gold2:#f1d88f;--text:#f8f5ec;--muted:#bdb6a8;--line:#393327;--danger:#e66b65}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -15%,#3b3018 0,#151515 34%,var(--bg) 68%);color:var(--text);font-family:"DM Sans","Noto Sans Devanagari",sans-serif;min-height:100vh}
+    button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{max-width:1120px;margin:auto;padding:22px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0 28px;border-bottom:1px solid var(--line)}
+    .brand{display:flex;align-items:center;gap:13px}.logo{width:52px;height:52px;border:1px solid var(--gold);border-radius:15px;display:grid;place-items:center;color:var(--gold);font-weight:800;font-size:20px;box-shadow:0 0 24px #d7b45a22}
+    h1{font-size:clamp(23px,4vw,34px);margin:0;letter-spacing:1px}.sub{color:var(--muted);font-size:13px;margin-top:4px}
+    .btn{border:1px solid var(--gold);background:linear-gradient(135deg,#e7c875,#b58d36);color:#17130a;font-weight:700;border-radius:11px;padding:11px 16px}.btn.secondary{background:transparent;color:var(--gold)}.btn.danger{border-color:#743c36;background:#42201e;color:#ffd5d0}.btn.small{padding:8px 11px;font-size:13px}
+    .hero{padding:34px 0 24px;display:grid;grid-template-columns:1.4fr .8fr;gap:24px;align-items:center}.eyebrow{color:var(--gold);font-weight:700;letter-spacing:2px;font-size:12px}.hero h2{font-size:clamp(30px,5vw,52px);line-height:1.1;margin:12px 0}.hero p{color:var(--muted);line-height:1.7;margin:0 0 20px}.hero-card{border:1px solid var(--line);border-radius:20px;padding:22px;background:linear-gradient(145deg,#252116,#171717);text-align:center}.hero-card .big{font-size:44px;color:var(--gold)}.hero-card p{margin:8px 0 0}
+    .toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:14px 0 18px}.search{flex:1;min-width:190px}.field{width:100%;background:#111;border:1px solid #51462c;border-radius:10px;color:var(--text);padding:12px 13px;outline:none}.field:focus{border-color:var(--gold)}.categories{display:flex;gap:8px;flex-wrap:wrap}.chip{border:1px solid var(--line);background:#191919;color:var(--muted);padding:8px 13px;border-radius:99px}.chip.active{border-color:var(--gold);color:var(--gold);background:#302817}
+    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.product{background:linear-gradient(160deg,#202020,#151515);border:1px solid var(--line);border-radius:17px;overflow:hidden}.photo{height:175px;background:#24211a;display:grid;place-items:center;color:#8d7a4e;font-size:42px;overflow:hidden}.photo img{width:100%;height:100%;object-fit:cover}.pbody{padding:15px}.pbody h3{margin:0 0 5px;font-size:17px}.pbody p{color:var(--muted);font-size:13px;min-height:34px;margin:0 0 12px}.price-row{display:flex;align-items:center;justify-content:space-between;gap:10px}.price{color:var(--gold2);font-weight:700;font-size:19px}
+    .empty{padding:35px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:15px;grid-column:1/-1}.section-title{display:flex;justify-content:space-between;align-items:end;margin:28px 0 14px}.section-title h2{margin:0;font-size:23px}.section-title span{color:var(--muted);font-size:13px}
+    footer{border-top:1px solid var(--line);margin-top:44px;padding:24px 0 35px;color:var(--muted);display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}.contact strong{color:var(--gold)}
+    .overlay{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}.overlay.show{display:flex}.modal{width:min(560px,100%);max-height:90vh;overflow:auto;background:#191919;border:1px solid var(--gold);border-radius:18px;padding:22px;box-shadow:0 20px 70px #000}.modal h2{margin:0 0 18px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.full{grid-column:1/-1}.admin-list{display:grid;gap:9px;margin-top:18px}.admin-item{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#242424;border:1px solid var(--line);padding:11px;border-radius:10px}.admin-item small{display:block;color:var(--muted)}.actions{display:flex;gap:7px;flex-wrap:wrap}
+    .notice{color:var(--muted);font-size:12px;line-height:1.6;margin-top:12px}.hidden{display:none!important}
+    @media(max-width:760px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-card{display:none}}
+    @media(max-width:480px){.wrap{padding:16px}.grid{grid-template-columns:1fr 1fr;gap:10px}.photo{height:130px}.pbody{padding:11px}.pbody h3{font-size:15px}.price{font-size:16px}.btn{padding:10px 12px}.formgrid{grid-template-columns:1fr}.full{grid-column:auto}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><div class="logo">KM</div><div><h1>KASHYAP MOBILE</h1><div class="sub">कश्यप मोबाइल · Digital Menu</div></div></div>
+    <button class="btn secondary" id="adminOpen">Admin Login</button>
+  </header>
+  <section class="hero">
+    <div><div class="eyebrow">WELCOME / स्वागत है</div><h2>आपकी पसंद,<br><span style="color:var(--gold)">हमारी जिम्मेदारी।</span></h2>
+      <p>Mobiles, accessories, electronics और mobile repairing — सभी एक ही जगह। अपनी पसंद का सामान चुनें और WhatsApp पर पूछें।</p>
+      <a class="btn" id="whatsappTop" target="_blank" rel="noopener">WhatsApp पर संपर्क करें</a>
+    </div>
+    <div class="hero-card"><div class="big">✦</div><strong>QUALITY · SERVICE · TRUST</strong><p>आपकी अपनी मोबाइल और इलेक्ट्रॉनिक्स शॉप</p></div>
+  </section>
+  <div class="section-title"><h2>हमारा मेनू / Our Products</h2><span id="productCount">0 products</span></div>
+  <div class="toolbar"><div class="search"><input class="field" id="search" placeholder="प्रोडक्ट खोजें / Search products"></div><div class="categories" id="categories"></div></div>
+  <main class="grid" id="products"><div class="empty">मेनू लोड हो रहा है…</div></main>
+  <footer><div class="contact"><strong>KASHYAP MOBILE</strong><br>Chitrakoot Road, Chondiguda</div><div class="contact">Call / WhatsApp: <strong>7999669753</strong><br>Hindi + English</div></footer>
+</div>
+
+<div class="overlay" id="loginModal"><div class="modal">
+  <h2>Admin Login / एडमिन लॉगिन</h2>
+  <form id="loginForm"><div style="display:grid;gap:11px"><input class="field" id="email" type="email" placeholder="Admin email" required><input class="field" id="password" type="password" placeholder="Password" required><button class="btn">Login</button></div></form>
+  <p class="notice">Admin account Firebase Console में पहले से बनाया जाना चाहिए। ग्राहक इस पैनल को नहीं देख पाएँगे।</p>
+  <button class="btn secondary small" id="closeLogin">Close</button><p id="loginMsg" class="notice"></p>
+</div></div>
+
+<div class="overlay" id="adminModal"><div class="modal">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2>Manage Products</h2><button class="btn secondary small" id="logout">Logout</button></div>
+  <form id="productForm">
+    <input type="hidden" id="productId">
+    <div class="formgrid">
+      <input class="field" id="pName" placeholder="Product name / नाम" required>
+      <select class="field" id="pCategory"><option>Mobile</option><option>Mobile Cover</option><option>Charger</option><option>Earphone</option><option>Repairing</option><option>Electronic</option><option>Other</option></select>
+      <input class="field" id="pPrice" type="number" min="0" step="1" placeholder="Price (₹)" required>
+      <input class="field full" id="pImageUrl" type="url" placeholder="Photo URL (वैकल्पिक)">
+      <input class="field full" id="pDesc" placeholder="Short description / जानकारी">
+      <button class="btn full" id="saveProduct">Save Product / सेव करें</button>
+    </div>
+  </form>
+  <div class="admin-list" id="adminList"></div>
+  <p class="notice">Free mode: product name, price and details are saved in Cloud Firestore. For a product photo, paste a publicly accessible image URL. Firebase Storage / paid billing is not used.</p>
+  <button class="btn secondary small" id="closeAdmin">Close</button>
+</div></div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  import { getFirestore, collection, addDoc, getDocs, doc, updateDoc, deleteDoc, serverTimestamp, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  // Firebase Web App config पहले से जोड़ी गई है।
+  const firebaseConfig = {
+    apiKey: "AIzaSyD55tHun_Z_KL6lh6sl9Jr7eWeDMaebpag",
+    authDomain: "kashyap-mobile-46911.firebaseapp.com",
+    projectId: "kashyap-mobile-46911",
+    storageBucket: "kashyap-mobile-46911.firebasestorage.app",
+    messagingSenderId: "76359213236",
+    appId: "1:76359213236:web:be2574b04e48b5107b37e1",
+    measurementId: "G-CBZ4ZPMG1D"
+  };
+  const configured = !Object.values(firebaseConfig).some(v => String(v).startsWith("PASTE_"));
+  let app, auth, db, currentUser = null, products = [], activeCategory = "All";
+  if (configured) {
+    app = initializeApp(firebaseConfig); auth = getAuth(app); db = getFirestore(app);
+    onAuthStateChanged(auth, user => { currentUser = user; if(user) { document.getElementById("adminModal").classList.add("show"); renderAdmin(); } });
+  }
+
+  const phone = "7999669753";
+  const wa = (text) => "https://wa.me/91"+phone+"?text="+encodeURIComponent(text);
+  document.getElementById("whatsappTop").href = wa("नमस्ते KASHYAP MOBILE, मुझे आपके प्रोडक्ट्स की जानकारी चाहिए।");
+  const categories = ["All","Mobile","Mobile Cover","Charger","Earphone","Repairing","Electronic","Other"];
+  const categoryHindi = {"All":"सभी / All","Mobile":"मोबाइल","Mobile Cover":"कवर","Charger":"चार्जर","Earphone":"ईयरफोन","Repairing":"रिपेयरिंग","Electronic":"इलेक्ट्रॉनिक","Other":"अन्य"};
+  const sample = [
+    {id:"sample1",name:"Mobile",category:"Mobile",price:"अपनी कीमत जोड़ें",description:"नए मोबाइल मॉडल की जानकारी के लिए संपर्क करें",imageUrl:""},
+    {id:"sample2",name:"Mobile Cover",category:"Mobile Cover",price:"अपनी कीमत जोड़ें",description:"अलग-अलग डिजाइन और मॉडल",imageUrl:""},
+    {id:"sample3",name:"Charger",category:"Charger",price:"अपनी कीमत जोड़ें",description:"चार्जर और केबल",imageUrl:""},
+    {id:"sample4",name:"Earphone",category:"Earphone",price:"अपनी कीमत जोड़ें",description:"ईयरफोन और ऑडियो एक्सेसरीज़",imageUrl:""},
+    {id:"sample5",name:"Repairing",category:"Repairing",price:"जानकारी के लिए कॉल करें",description:"मोबाइल रिपेयरिंग सर्विस",imageUrl:""},
+    {id:"sample6",name:"Electronic Items",category:"Electronic",price:"अपनी कीमत जोड़ें",description:"इलेक्ट्रॉनिक सामान",imageUrl:""}
+  ];
+  async function loadProducts(){
+    if(!configured){products=sample; renderProducts(); return;}
+    try{const snap=await getDocs(query(collection(db,"products"),orderBy("createdAt","desc")));products=snap.docs.map(d=>({id:d.id,...d.data()}));renderProducts();}
+    catch(e){products=sample;renderProducts();console.error(e);}
+  }
+  function renderProducts(){
+    const term=document.getElementById("search").value.toLowerCase();
+    const filtered=products.filter(p=>(activeCategory==="All"||p.category===activeCategory)&&(`${p.name} ${p.description||""} ${p.category}`).toLowerCase().includes(term));
+    document.getElementById("productCount").textContent=products.length+" products";
+    const root=document.getElementById("products");root.innerHTML="";
+    if(!filtered.length){root.innerHTML='<div class="empty">अभी कोई प्रोडक्ट नहीं है / No products found.</div>';return;}
+    filtered.forEach(p=>{
+      const card=document.createElement("article");card.className="product";
+      const photo=document.createElement("div");photo.className="photo";
+      if(p.imageUrl){const im=document.createElement("img");im.src=p.imageUrl;im.alt=p.name;photo.append(im);}else photo.textContent="✦";
+      const body=document.createElement("div");body.className="pbody";
+      const h=document.createElement("h3");h.textContent=p.name;
+      const d=document.createElement("p");d.textContent=p.description||categoryHindi[p.category]||"KASHYAP MOBILE";
+      const row=document.createElement("div");row.className="price-row";
+      const price=document.createElement("span");price.className="price";price.textContent=typeof p.price==="number"?"₹"+p.price:p.price;
+      const order=document.createElement("a");order.className="btn small";order.textContent="पूछें / Enquire";order.href=wa("नमस्ते, मुझे "+p.name+" के बारे में जानकारी चाहिए।");order.target="_blank";order.rel="noopener";
+      row.append(price,order);body.append(h,d,row);card.append(photo,body);root.append(card);
+    });
+  }
+  function renderCategories(){
+    const root=document.getElementById("categories");root.innerHTML="";
+    categories.forEach(c=>{const b=document.createElement("button");b.className="chip"+(activeCategory===c?" active":"");b.textContent=categoryHindi[c];b.onclick=()=>{activeCategory=c;renderCategories();renderProducts();};root.append(b);});
+  }
+  document.getElementById("search").addEventListener("input",renderProducts);
+  document.getElementById("adminOpen").onclick=()=>document.getElementById("loginModal").classList.add("show");
+  document.getElementById("closeLogin").onclick=()=>document.getElementById("loginModal").classList.remove("show");
+  document.getElementById("closeAdmin").onclick=()=>document.getElementById("adminModal").classList.remove("show");
+  document.getElementById("loginForm").onsubmit=async e=>{
+    e.preventDefault();const msg=document.getElementById("loginMsg");
+    if(!configured){msg.textContent="पहले Firebase setup पूरा करें। README में दिए गए steps देखें।";return;}
+    try{await signInWithEmailAndPassword(auth,document.getElementById("email").value,document.getElementById("password").value);msg.textContent="Login successful";}
+    catch(err){msg.textContent="Login नहीं हुआ: "+err.message;}
+  };
+  document.getElementById("logout").onclick=async()=>{if(auth)await signOut(auth);document.getElementById("adminModal").classList.remove("show");};
+  async function renderAdmin(){
+    if(!currentUser||!configured)return;
+    const list=document.getElementById("adminList");list.innerHTML="";
+    const snap=await getDocs(collection(db,"products"));
+    snap.forEach(ds=>{const p={id:ds.id,...ds.data()};const row=document.createElement("div");row.className="admin-item";
+      const info=document.createElement("div");info.innerHTML="";const name=document.createElement("strong");name.textContent=p.name;const small=document.createElement("small");small.textContent=(p.category||"")+" · ₹"+p.price;info.append(name,small);
+      const actions=document.createElement("div");actions.className="actions";
+      const edit=document.createElement("button");edit.className="btn secondary small";edit.textContent="Edit";edit.onclick=()=>{document.getElementById("productId").value=p.id;document.getElementById("pName").value=p.name;document.getElementById("pCategory").value=p.category;document.getElementById("pPrice").value=p.price;document.getElementById("pDesc").value=p.description||"";document.getElementById("pImageUrl").value=p.imageUrl||"";};
+      const del=document.createElement("button");del.className="btn danger small";del.textContent="Delete";del.onclick=async()=>{if(confirm("इस प्रोडक्ट को हटाएँ?")){await deleteDoc(doc(db,"products",p.id));await loadProducts();await renderAdmin();}};
+      actions.append(edit,del);row.append(info,actions);list.append(row);
+    });
+  }
+  document.getElementById("productForm").onsubmit=async e=>{
+    e.preventDefault();if(!currentUser||!configured){alert("पहले Admin Login और Firebase setup पूरा करें।");return;}
+    const id=document.getElementById("productId").value;
+    const data={name:document.getElementById("pName").value.trim(),category:document.getElementById("pCategory").value,price:Number(document.getElementById("pPrice").value),description:document.getElementById("pDesc").value.trim(),imageUrl:document.getElementById("pImageUrl").value.trim(),updatedAt:serverTimestamp()};
+    try{
+      if(id)await updateDoc(doc(db,"products",id),data);else{data.createdAt=serverTimestamp();await addDoc(collection(db,"products"),data);}
+      e.target.reset();document.getElementById("productId").value="";await loadProducts();await renderAdmin();alert("Product saved!");
+    }catch(err){alert("Save error: "+err.message);}
+  };
+  renderCategories();loadProducts();
+</script>
+</body>
+</html>
