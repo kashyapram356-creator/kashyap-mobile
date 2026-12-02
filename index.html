@@ -35,7 +35,7 @@
   <section class="hero">
     <div><div class="eyebrow">WELCOME / स्वागत है</div><h2>आपकी पसंद,<br><span style="color:var(--gold)">हमारी जिम्मेदारी।</span></h2>
       <p>Mobiles, accessories, electronics और mobile repairing — सभी एक ही जगह। अपनी पसंद का सामान चुनें और WhatsApp पर पूछें।</p>
-      <a class="btn" id="whatsappTop" target="_blank" rel="noopener">WhatsApp पर संपर्क करें</a>
+      <a class="btn" id="whatsappTop" target="_blank" rel="noopener">WhatsApp पर ऑर्डर / संपर्क करें</a>
     </div>
     <div class="hero-card"><div class="big">✦</div><strong>QUALITY · SERVICE · TRUST</strong><p>आपकी अपनी मोबाइल और इलेक्ट्रॉनिक्स शॉप</p></div>
   </section>
@@ -130,7 +130,7 @@
       const d=document.createElement("p");d.textContent=p.description||categoryHindi[p.category]||"KASHYAP MOBILE";
       const row=document.createElement("div");row.className="price-row";
       const price=document.createElement("span");price.className="price";price.textContent=typeof p.price==="number"?"₹"+p.price:p.price;
-      const order=document.createElement("a");order.className="btn small";order.textContent="पूछें / Enquire";order.href=wa("नमस्ते, मुझे "+p.name+" के बारे में जानकारी चाहिए।");order.target="_blank";order.rel="noopener";
+      const order=document.createElement("a");order.className="btn small";order.textContent="WhatsApp पर ऑर्डर";order.href=wa("नमस्ते KASHYAP MOBILE, मुझे यह प्रोडक्ट ऑर्डर करना है।\\nप्रोडक्ट: "+p.name+"\\nकैटेगरी: "+(p.category||"") +"\\nकीमत: "+(typeof p.price==="number"?"₹"+p.price:p.price)+"\\nकृपया उपलब्धता और ऑर्डर की प्रक्रिया बताएं।");order.target="_blank";order.rel="noopener";
       row.append(price,order);body.append(h,d,row);card.append(photo,body);root.append(card);
     });
   }
