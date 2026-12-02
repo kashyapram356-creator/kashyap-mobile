@@ -63,7 +63,7 @@
     <input type="hidden" id="productId">
     <div class="formgrid">
       <input class="field" id="pName" placeholder="Product name / नाम" required>
-      <select class="field" id="pCategory"><option>Mobile</option><option>Mobile Cover</option><option>Charger</option><option>Earphone</option><option>Repairing</option><option>Electronic</option><option>Other</option></select>
+      <select class="field" id="pCategory"><option>Mobile</option><option>Second Hand</option><option>Sound Bar</option><option>Home Theater</option><option>4K TV</option><option>4K Projector</option><option>Drone</option><option>Air Buds</option><option>Bluetooth Speaker</option><option>Neckband</option><option>Mouse</option><option>Keyboard</option><option>Light Board</option><option>Bulb</option><option>Torch</option><option>Mixer</option><option>Induction</option><option>Refrigerator</option><option>Washing Machine</option><option>Cooler</option><option>Ceiling Fan</option><option>Table Fan</option><option>Mobile Cover</option><option>Charger</option><option>Earphone</option><option>Repairing</option><option>Electronic</option><option>Other</option></select>
       <input class="field" id="pPrice" type="number" min="0" step="1" placeholder="Price (₹)" required>
       <label class="full" style="display:grid;gap:7px;color:var(--muted);font-size:13px">
         Product photo / गैलरी से फोटो चुनें
@@ -105,8 +105,8 @@
   const phone = "7999669753";
   const wa = (text) => "https://wa.me/91"+phone+"?text="+encodeURIComponent(text);
   document.getElementById("whatsappTop").href = wa("नमस्ते KASHYAP MOBILE, मुझे आपके प्रोडक्ट्स की जानकारी चाहिए।");
-  const categories = ["All","Mobile","Mobile Cover","Charger","Earphone","Repairing","Electronic","Other"];
-  const categoryHindi = {"All":"सभी / All","Mobile":"मोबाइल","Mobile Cover":"कवर","Charger":"चार्जर","Earphone":"ईयरफोन","Repairing":"रिपेयरिंग","Electronic":"इलेक्ट्रॉनिक","Other":"अन्य"};
+  const categories = ["All","Mobile","Second Hand","Sound Bar","Home Theater","4K TV","4K Projector","Drone","Air Buds","Bluetooth Speaker","Neckband","Mouse","Keyboard","Light Board","Bulb","Torch","Mixer","Induction","Refrigerator","Washing Machine","Cooler","Ceiling Fan","Table Fan","Mobile Cover","Charger","Earphone","Repairing","Electronic","Other"];
+  const categoryHindi = {"All":"सभी / All","Mobile":"मोबाइल","Second Hand":"सेकंड हैंड","Sound Bar":"साउंड बार","Home Theater":"होम थिएटर","4K TV":"4K टीवी","4K Projector":"4K प्रोजेक्टर","Drone":"ड्रोन","Air Buds":"एयर बड्स","Bluetooth Speaker":"ब्लूटूथ स्पीकर","Neckband":"नेकबैंड","Mouse":"माउस","Keyboard":"कीबोर्ड","Light Board":"लाइट बोर्ड","Bulb":"बल्ब","Torch":"टॉर्च","Mixer":"मिक्सर","Induction":"इंडक्शन","Refrigerator":"फ्रिज","Washing Machine":"वॉशिंग मशीन","Cooler":"कूलर","Ceiling Fan":"सीलिंग फैन","Table Fan":"टेबल फैन","Mobile Cover":"कवर","Charger":"चार्जर","Earphone":"ईयरफोन","Repairing":"रिपेयरिंग","Electronic":"इलेक्ट्रॉनिक","Other":"अन्य"};
   const sample = [
     {id:"sample1",name:"Mobile",category:"Mobile",price:"अपनी कीमत जोड़ें",description:"नए मोबाइल मॉडल की जानकारी के लिए संपर्क करें",imageUrl:""},
     {id:"sample2",name:"Mobile Cover",category:"Mobile Cover",price:"अपनी कीमत जोड़ें",description:"अलग-अलग डिजाइन और मॉडल",imageUrl:""},
