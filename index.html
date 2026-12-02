@@ -172,6 +172,25 @@
   </div>
 </div>
 
+<!-- Basic Admin popup controls: work even if Firebase module is still loading -->
+<script>
+(function () {
+  const openBtn = document.getElementById("adminOpen");
+  const loginModal = document.getElementById("loginModal");
+  const closeBtn = document.getElementById("closeLogin");
+  if (openBtn && loginModal) {
+    openBtn.addEventListener("click", function () {
+      loginModal.classList.add("show");
+    });
+  }
+  if (closeBtn && loginModal) {
+    closeBtn.addEventListener("click", function () {
+      loginModal.classList.remove("show");
+    });
+  }
+})();
+</script>
+
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
@@ -318,18 +337,3 @@ async function loadProducts() {
     });
     renderProducts();
     if (currentUser) renderAdmin();
-  } catch (error) {
-    console.error("Load products error:", error);
-    $("products").innerHTML = '<div class="empty">Products load नहीं हुए। Internet या Firebase Firestore rules जाँचें।</div>';
-  }
-}
-
-async function compressImage(file) {
-  if (!file.type.startsWith("image/")) throw new Error("कृपया image file चुनें।");
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => {
-      const image = new Image();
-      image.onload = () => {
-        const canvas = document.createElement("canvas");
-        const maxSid
