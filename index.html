@@ -45,18 +45,16 @@
   <section class="map-section" style="margin:28px 0;padding:20px;border:1px solid var(--gold);border-radius:18px;background:linear-gradient(135deg,rgba(216,182,91,.10),rgba(0,0,0,.15))">
     <div class="contact"><strong style="font-size:20px">दुकान का पता / Find Our Shop</strong><br>Chitrakoot Road, Chondiguda</div>
     <p style="color:var(--muted);margin:12px 0 16px">KASHYAP MOBILE तक पहुँचने के लिए Google Maps पर लोकेशन और Directions खोलें।</p>
-    <a class="btn" href="https://maps.app.goo.gl/7YvhvSYfzqMXW1Mg7" target="_blank" rel="noopener">📍 Google Maps पर रास्ता देखें / Get Directions</a>
-  </section>
+    <a href="https://maps.app.goo.gl/7YvhvSYfzqMXW1Mg7" target="_blank" rel="noopener" style="display:flex;width:100%;box-sizing:border-box;justify-content:center;align-items:center;text-align:center;white-space:normal;overflow-wrap:break-word;padding:16px 18px;line-height:1.4;border-radius:14px;text-decoration:none;">📍 Google Maps पर रास्ता देखें / Get Directions</a>
+</section>
   <footer><div class="contact"><strong>KASHYAP MOBILE</strong><br>Chitrakoot Road, Chondiguda</div><div class="contact">Call / WhatsApp: <strong>7999669753</strong><br>Hindi + English</div></footer>
 </div>
-
 <div class="overlay" id="loginModal"><div class="modal">
   <h2>Admin Login / एडमिन लॉगिन</h2>
   <form id="loginForm"><div style="display:grid;gap:11px"><input class="field" id="email" type="email" placeholder="Admin email" required><input class="field" id="password" type="password" placeholder="Password" required><button class="btn">Login</button></div></form>
   <p class="notice">Admin account Firebase Console में पहले से बनाया जाना चाहिए। ग्राहक इस पैनल को नहीं देख पाएँगे।</p>
   <button class="btn secondary small" id="closeLogin">Close</button><p id="loginMsg" class="notice"></p>
 </div></div>
-
 <div class="overlay" id="adminModal"><div class="modal">
   <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2>Manage Products</h2><button class="btn secondary small" id="logout">Logout</button></div>
   <form id="productForm">
@@ -79,13 +77,11 @@
   <p class="notice">Free mode: आप Gallery से छोटी फोटो चुन सकते हैं। फोटो resize/compress होकर Cloud Firestore में product के साथ सेव होगी; Firebase Storage / paid billing इस्तेमाल नहीं होता। Firestore document size limit के कारण फोटो लगभग 400 KB तक सीमित है। बड़ी फोटो अपने आप compress होगी।</p>
   <button class="btn secondary small" id="closeAdmin">Close</button>
 </div></div>
-
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
   import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
   import { getFirestore, collection, addDoc, getDocs, doc, updateDoc, deleteDoc, serverTimestamp, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-  // Firebase Web App config पहले से जोड़ी गई है।
+// Firebase Web App config पहले से जोड़ी गई है।
   const firebaseConfig = {
     apiKey: "AIzaSyD55tHun_Z_KL6lh6sl9Jr7eWeDMaebpag",
     authDomain: "kashyap-mobile-46911.firebaseapp.com",
@@ -101,8 +97,7 @@
     app = initializeApp(firebaseConfig); auth = getAuth(app); db = getFirestore(app);
     onAuthStateChanged(auth, user => { currentUser = user; if(user) { document.getElementById("adminModal").classList.add("show"); renderAdmin(); } });
   }
-
-  const phone = "7999669753";
+const phone = "7999669753";
   const wa = (text) => "https://wa.me/91"+phone+"?text="+encodeURIComponent(text);
   document.getElementById("whatsappTop").href = wa("नमस्ते KASHYAP MOBILE, मुझे आपके प्रोडक्ट्स की जानकारी चाहिए।");
   const categories = ["All","Mobile","Second Hand","Sound Bar","Home Theater","4K TV","4K Projector","Drone","Air Buds","Bluetooth Speaker","Neckband","Mouse","Keyboard","Light Board","Bulb","Torch","Mixer","Induction","Refrigerator","Washing Machine","Cooler","Ceiling Fan","Table Fan","Mobile Cover","Charger","Earphone","Repairing","Electronic","Other"];
@@ -175,8 +170,7 @@
     imagePreview.src = URL.createObjectURL(file);
     imagePreview.classList.remove("hidden");
   });
-
-  async function compressImageToDataUrl(file) {
+async function compressImageToDataUrl(file) {
     const sourceUrl = URL.createObjectURL(file);
     try {
       const img = new Image();
@@ -207,8 +201,7 @@
       URL.revokeObjectURL(sourceUrl);
     }
   }
-
-  document.getElementById("productForm").onsubmit=async e=>{
+document.getElementById("productForm").onsubmit=async e=>{
     e.preventDefault();if(!currentUser||!configured){alert("पहले Admin Login और Firebase setup पूरा करें।");return;}
     const id=document.getElementById("productId").value;
     const selectedFile=document.getElementById("pImageFile").files[0];
