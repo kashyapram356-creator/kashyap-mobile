@@ -175,7 +175,7 @@
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, collection, addDoc, getDocs, doc, updateDoc, deleteDoc, serverTimestamp, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getFirestore, collection, addDoc, getDocs, doc, updateDoc, deleteDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyD55tHun_Z_KL6lh6sl9Jr7eWeDMaebpag",
@@ -308,8 +308,14 @@ function renderCategories() {
 async function loadProducts() {
   $("products").innerHTML = '<div class="empty">मेनू लोड हो रहा है…</div>';
   try {
-    const snapshot = await getDocs(query(collection(db, "products"), orderBy("createdAt", "desc")));
+    // Read every existing product document without requiring a createdAt field.
+    const snapshot = await getDocs(collection(db, "products"));
     products = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+    // Sort newest-first only when a timestamp exists; legacy documents remain visible.
+    products.sort((a, b) => {
+      const time = value => value?.toMillis ? value.toMillis() : (value?.seconds ? value.seconds * 1000 : 0);
+      return time(b.createdAt) - time(a.createdAt);
+    });
     renderProducts();
     if (currentUser) renderAdmin();
   } catch (error) {
@@ -326,9 +332,4 @@ async function compressImage(file) {
       const image = new Image();
       image.onload = () => {
         const canvas = document.createElement("canvas");
-        const maxSide = 900;
-        const scale = Math.min(1, maxSide / Math.max(image.width, image.height));
-        canvas.width = Math.max(1, Math.round(image.width * scale));
-        canvas.height = Math.max(1, Math.round(image.height * scale));
-        const ctx = canvas.getContext("2d");
-        ctx.drawImage(image, 0, 0, canva
+        const maxSid
