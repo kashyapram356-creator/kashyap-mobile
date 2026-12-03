@@ -204,7 +204,230 @@ im.onclick=(e)=>{
   desc.textContent=p.description || "जानकारी उपलब्ध नहीं है";
 
   const status=document.createElement("h3");
-  const sold=p.status==="SoldOut";
+  
+function renderProducts() {
+  const term = document.getElementById("search").value.toLowerCase();
+
+  const filtered = products.filter(p =>
+    (activeCategory === "All" || p.category === activeCategory) &&
+    (`${p.name} ${p.description || ""} ${p.category}`.toLowerCase().includes(term))
+  );
+
+  const root = document.getElementById("products");
+  document.getElementById("productCount").textContent =
+    filtered.length + " products";
+
+  root.innerHTML = "";
+
+  if (!filtered.length) {
+    root.innerHTML = '<div class="empty">कोई प्रोडक्ट नहीं मिला।</div>';
+    return;
+  }
+
+  filtered.forEach(p => {
+    const card = document.createElement("article");
+    card.className = "product";
+
+    const photo = document.createElement("div");
+    photo.className = "photo";
+
+    if (p.imageUrl) {
+      const img = document.createElement("img");
+      img.src = p.imageUrl;
+      img.alt = p.name;
+      img.loading = "lazy";
+      img.style.cursor = "zoom-in";
+      img.onerror = () => {
+        img.style.display = "none";
+        photo.textContent = "📷 फोटो उपलब्ध नहीं है";
+      };
+
+      img.onclick = () => openProductDetails(p);
+      photo.appendChild(img);
+    } else {
+      photo.textContent = "📷 फोटो उपलब्ध नहीं है";
+    }
+
+    const body = document.createElement("div");
+    body.className = "body";
+
+    const name = document.createElement("h3");
+    name.textContent = p.name;
+
+    const category = document.createElement("p");
+    category.textContent =
+      "कैटेगरी: " + (categoryHindi[p.category] || p.category);
+
+    const price = document.createElement("h2");
+    price.textContent = "₹" + p.price;
+
+    const desc = document.createElement("p");
+    desc.textContent = p.description || "अधिक जानकारी के लिए संपर्क करें।";
+
+    const status = document.createElement("p");
+    const sold = p.availability === "Sold Out";
+    status.textContent = sold
+      ? "🔴 बिक चुका / SOLD OUT"
+      : "🟢 उपलब्ध / AVAILABLE";
+
+    status.style.color = sold ? "#ff7777" : "#65d99a";
+
+    const order = document.createElement("button");
+    order.textContent = sold ? "Sold Out" : "WhatsApp पर ऑर्डर करें";
+    order.disabled = sold;
+
+    order.onclick = () => {
+      const message =
+        `नमस्ते KASHYAP MOBILE,\n` +
+        `मुझे यह प्रोडक्ट ऑर्डर करना है।\n` +
+        `प्रोडक्ट: ${p.name}\n` +
+        `कैटेगरी: ${p.category}\n` +
+        `कीमत: ₹${p.price}\n` +
+        `कृपया उपलब्धता बताएं।`;
+
+      window.open(
+        "https://wa.me/91" +
+        phone +
+        "?text=" + encodeURIComponent(message),
+        "_blank"
+      );
+    };
+
+    body.append(name, category, price, desc, status, order);
+    card.append(photo, body);
+    root.appendChild(card);
+  });
+}
+
+// फोटो और पूरी जानकारी एक साथ दिखाने वाला पॉपअप
+function openProductDetails(p) {
+  const overlay = document.createElement("div");
+
+  overlay.style.cssText = `
+    position:fixed;
+    inset:0;
+    z-index:999999;
+    background:rgba(0,0,0,.94);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:15px;
+    overflow-y:auto;
+  `;
+
+  const box = document.createElement("div");
+
+  box.style.cssText = `
+    width:100%;
+    max-width:450px;
+    max-height:90vh;
+    overflow-y:auto;
+    background:#191919;
+    color:white;
+    border:2px solid #d7b45a;
+    border-radius:18px;
+    padding:18px;
+  `;
+
+  const close = document.createElement("button");
+  close.textContent = "✕ बंद करें";
+  close.style.cssText = `
+    display:block;
+    margin-left:auto;
+    padding:10px 18px;
+    background:#d7b45a;
+    color:#111;
+    border:0;
+    border-radius:8px;
+    font-weight:bold;
+  `;
+  close.onclick = () => overlay.remove();
+
+  const photo = document.createElement("img");
+  photo.src = p.imageUrl || "";
+  photo.alt = p.name;
+  photo.style.cssText = `
+    width:100%;
+    max-height:350px;
+    object-fit:contain;
+    margin:15px 0;
+    border-radius:12px;
+  `;
+  photo.onerror = () => {
+    photo.style.display = "none";
+  };
+
+  const name = document.createElement("h2");
+  name.textContent = p.name;
+
+  const category = document.createElement("p");
+  category.textContent =
+    "कैटेगरी: " + (categoryHindi[p.category] || p.category);
+
+  const price = document.createElement("h2");
+  price.textContent = "कीमत: ₹" + p.price;
+  price.style.color = "#e5c46a";
+
+  const description = document.createElement("p");
+  description.textContent =
+    p.description || "कोई विवरण उपलब्ध नहीं है।";
+
+  const status = document.createElement("h3");
+  const sold = p.availability === "Sold Out";
+  status.textContent = sold
+    ? "🔴 बिक चुका / SOLD OUT"
+    : "🟢 उपलब्ध / AVAILABLE";
+
+  const order = document.createElement("button");
+  order.textContent = "WhatsApp पर ऑर्डर करें";
+  order.disabled = sold;
+  order.style.cssText = `
+    width:100%;
+    padding:14px;
+    margin-top:15px;
+    background:#d7b45a;
+    color:#111;
+    border:0;
+    border-radius:10px;
+    font-size:16px;
+    font-weight:bold;
+  `;
+
+  order.onclick = () => {
+    const message =
+      `नमस्ते KASHYAP MOBILE,\n` +
+      `मुझे यह प्रोडक्ट ऑर्डर करना है।\n` +
+      `प्रोडक्ट: ${p.name}\n` +
+      `कैटेगरी: ${p.category}\n` +
+      `कीमत: ₹${p.price}\n` +
+      `कृपया ऑर्डर की प्रक्रिया बताएं।`;
+
+    window.open(
+      "https://wa.me/91" + phone +
+      "?text=" + encodeURIComponent(message),
+      "_blank"
+    );
+  };
+
+  box.append(
+    close,
+    photo,
+    name,
+    category,
+    price,
+    description,
+    status,
+    order
+  );
+
+  overlay.appendChild(box);
+  overlay.onclick = e => {
+    if (e.target === overlay) overlay.remove();
+  };
+
+  document.body.appendChild(overlay);
+}
+  
   status.textContent=sold
     ?"🔴 बिक चुका / SOLD OUT"
     :"🟢 उपलब्ध / AVAILABLE";
