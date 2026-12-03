@@ -313,7 +313,7 @@ function renderProducts() {
   e.preventDefault();
   e.stopPropagation();
   if (!sold) {
-    orderOnWhatsApp(p);
+    shareProductOnWhatsApp(p)
   }
 };
     body.append(name, category, price, desc, status, order);
