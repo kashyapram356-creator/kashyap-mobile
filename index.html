@@ -276,23 +276,13 @@ function renderProducts() {
     order.textContent = sold ? "Sold Out" : "WhatsApp पर ऑर्डर करें";
     order.disabled = sold;
 
-    order.onclick = () => {
-      const message =
-        `नमस्ते KASHYAP MOBILE,\n` +
-        `मुझे यह प्रोडक्ट ऑर्डर करना है।\n` +
-        `प्रोडक्ट: ${p.name}\n` +
-        `कैटेगरी: ${p.category}\n` +
-        `कीमत: ₹${p.price}\n` +
-        `कृपया उपलब्धता बताएं।`;
-
-      window.open(
-        "https://wa.me/91" +
-        phone +
-        "?text=" + encodeURIComponent(message),
-        "_blank"
-      );
-    };
-
+    order.onclick = (e) => {
+  e.preventDefault();
+  e.stopPropagation();
+  if (!sold) {
+    orderOnWhatsApp(p);
+  }
+};
     body.append(name, category, price, desc, status, order);
     card.append(photo, body);
     root.appendChild(card);
