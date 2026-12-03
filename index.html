@@ -138,9 +138,36 @@
   im.style.cursor="zoom-in";
 
   im.onclick=(e)=>{
-    e.stopPropagation();
-    window.open(p.imageUrl,"_blank");
-  };
+  e.stopPropagation();
+
+  const overlay=document.createElement("div");
+
+  overlay.style.cssText=`
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.95);
+    z-index:999999;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:15px;
+  `;
+
+  const big=document.createElement("img");
+  big.src=im.src;
+
+  big.style.cssText=`
+    max-width:100%;
+    max-height:90vh;
+    object-fit:contain;
+    border-radius:12px;
+  `;
+
+  overlay.appendChild(big);
+  overlay.onclick=()=>overlay.remove();
+
+  document.body.appendChild(overlay);
+};
 
   photo.append(im);
 }else photo.textContent="✦";
