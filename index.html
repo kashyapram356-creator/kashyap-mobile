@@ -455,11 +455,28 @@ function openProductDetails(p) {
       const row=document.createElement("div");row.className="price-row";
       const price=document.createElement("span");price.className="price";price.textContent=typeof p.price==="number"?"₹"+p.price:p.price;
       let order;
-      if(isSoldOut){
-        order=document.createElement("span");order.className="sold-order";order.textContent="बिक चुका / Sold Out";
-      }else{
-        order=document.createElement("a");order.className="btn small";order.textContent="WhatsApp पर ऑर्डर";order.href=wa("नमस्ते KASHYAP MOBILE, मुझे यह प्रोडक्ट ऑर्डर करना है।\\nप्रोडक्ट: "+p.name+"\\nकैटेगरी: "+(p.category||"") +"\\nकीमत: "+(typeof p.price==="number"?"₹"+p.price:p.price)+"\\nकृपया उपलब्धता और ऑर्डर की प्रक्रिया बताएं।");order.target="_blank";order.rel="noopener";
-      }card.style.cursor = "pointer";
+
+if(isSoldOut){
+  order=document.createElement("span");
+  order.className="sold-order";
+  order.textContent="बिक चुका / Sold Out";
+}else{
+  order=document.createElement("a");
+  order.className="btn small";
+  order.textContent="WhatsApp पर ऑर्डर करें";
+
+  const message =
+    `🙏 नमस्ते KASHYAP MOBILE\n\n` +
+    `मुझे आपका यह प्रोडक्ट ऑर्डर करना है।\n\n` +
+    `🛍️ प्रोडक्ट: ${p.name}\n` +
+    `📂 कैटेगरी: ${p.category}\n` +
+    `💰 कीमत: ₹${p.price}\n` +
+    `📝 जानकारी: ${p.description || "जानकारी बताएं"}\n\n` +
+    `कृपया उपलब्धता, वारंटी और डिलीवरी की जानकारी दें।`;
+
+  order.href=wa(message);
+  order.target="_blank";
+}card.style.cursor = "pointer";
 
 card.addEventListener("click", () => {
   alert(
