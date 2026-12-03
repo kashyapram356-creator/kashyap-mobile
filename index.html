@@ -107,39 +107,54 @@
   const phone = "7999669753";
   const wa = (text) => "https://wa.me/91"+phone+"?text="+encodeURIComponent(text);
   document.getElementById("whatsappTop").href = wa("नमस्ते KASHYAP MOBILE, मुझे आपके प्रोडक्ट्स की जानकारी चाहिए।");
-  async function shareProductOnWhatsApp(p) {
+ 
+async function shareProductOnWhatsApp(p) {
   const message =
-    `🙏 नमस्ते KASHYAP MOBILE\n\n` +
-    `मुझे यह प्रोडक्ट ऑर्डर करना है।\n\n` +
-    `🛍️ प्रोडक्ट: ${p.name}\n` +
-    `📂 कैटेगरी: ${p.category}\n` +
-    `💰 कीमत: ₹${p.price}\n` +
-    `📝 जानकारी: ${p.description || "जानकारी बताएं"}`;
+    "🙏 नमस्ते KASHYAP MOBILE\n\n" +
+    "मुझे यह प्रोडक्ट ऑर्डर करना है।\n\n" +
+    "🛍️ प्रोडक्ट: " + p.name + "\n" +
+    "📁 कैटेगरी: " + p.category + "\n" +
+    "💰 कीमत: ₹" + p.price + "\n" +
+    "📝 जानकारी: " + (p.description || "जानकारी बताएं") +
+    "\n\nकृपया उपलब्धता बताएं।";
 
   try {
-    const response = await fetch(p.imageUrl);
-    const blob = await response.blob();
-    const file = new File([blob], "product.jpg", {
-      type: blob.type || "image/jpeg"
-    });
-
-    if (navigator.canShare && navigator.canShare({files:[file]})) {
-      await navigator.share({
-        files: [file],
-        text: message,
-        title: p.name
-      });
+    if (!p.imageUrl) {
+      alert("इस प्रोडक्ट की फोटो उपलब्ध नहीं है।");
       return;
     }
-  } catch (error) {
-    console.log(error);
-  }
 
-  window.open(
-    wa(message),
-    "_blank"
-  );
+    const response = await fetch(p.imageUrl);
+    if (!response.ok) throw new Error("Photo download failed");
+
+    const blob = await response.blob();
+
+    const file = new File(
+      [blob],
+      "product.jpg",
+      { type: blob.type || "image/jpeg" }
+    );
+
+    if (!navigator.canShare ||
+        !navigator.canShare({ files: [file] })) {
+      alert("आपका ब्राउजर फोटो शेयर सपोर्ट नहीं कर रहा है।");
+      return;
+    }
+
+    await navigator.share({
+      files: [file],
+      title: p.name,
+      text: message
+    });
+
+  } catch (error) {
+    if (error.name !== "AbortError") {
+      alert("फोटो शेयर नहीं हुई। कृपया दोबारा कोशिश करें।");
+      console.error(error);
+    }
   }
+}
+  {
   const categories = ["All","Mobile","Second Hand","Sound Bar","Home Theater","4K TV","4K Projector","Drone","Air Buds","Bluetooth Speaker","Neckband","Mouse","Keyboard","Light Board","Bulb","Torch","Mixer","Induction","Refrigerator","Washing Machine","Cooler","Ceiling Fan","Table Fan","Mobile Cover","Charger","Earphone","Repairing","Electronic","Other"];
   const categoryHindi = {"All":"सभी / All","Mobile":"मोबाइल","Second Hand":"सेकंड हैंड","Sound Bar":"साउंड बार","Home Theater":"होम थिएटर","4K TV":"4K टीवी","4K Projector":"4K प्रोजेक्टर","Drone":"ड्रोन","Air Buds":"एयर बड्स","Bluetooth Speaker":"ब्लूटूथ स्पीकर","Neckband":"नेकबैंड","Mouse":"माउस","Keyboard":"कीबोर्ड","Light Board":"लाइट बोर्ड","Bulb":"बल्ब","Torch":"टॉर्च","Mixer":"मिक्सर","Induction":"इंडक्शन","Refrigerator":"फ्रिज","Washing Machine":"वॉशिंग मशीन","Cooler":"कूलर","Ceiling Fan":"सीलिंग फैन","Table Fan":"टेबल फैन","Mobile Cover":"कवर","Charger":"चार्जर","Earphone":"ईयरफोन","Repairing":"रिपेयरिंग","Electronic":"इलेक्ट्रॉनिक","Other":"अन्य"};
   const sample = [
